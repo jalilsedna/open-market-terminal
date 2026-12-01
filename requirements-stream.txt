@@ -1,0 +1,19 @@
+# Real-time streaming dependencies. They are opt-in and are not in requirements.txt.
+# Install them only when you turn streaming on:
+#     pip install --require-hashes -r requirements-stream.lock
+# Live WebSocket data needs a paid Twelve Data plan.
+# The adapters in providers/ import these packages lazily. Without them, streaming is off.
+
+# Official Twelve Data client. The code uses its WebSocket half.
+# https://github.com/twelvedata/twelvedata-python
+twelvedata[websocket]==1.4.0
+
+# WebSocket client for the TickStream feed (dataservices/tickstream_feed.py).
+# https://github.com/websocket-client/websocket-client
+websocket-client==1.9.2
+
+# Official TickStream Python SDK. Licence: MIT. It has no required REST dependency.
+# The code uses only its REST method `history.ticks`.
+# The live socket stays on websocket-client above.
+# https://pypi.org/project/tickstream/
+tickstream==1.1.0

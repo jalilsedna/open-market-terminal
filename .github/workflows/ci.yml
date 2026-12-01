@@ -1,0 +1,30 @@
+# Continuous integration for the public repository.
+# It installs the hashed development lock, runs ruff, and runs the tests.
+# It needs no secret and no network service.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - name: Install development dependencies
+        run: pip install --require-hashes -r requirements-dev.lock
+      - name: Ruff
+        run: ruff check .
+      - name: Tests
+        run: pytest -q

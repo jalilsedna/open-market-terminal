@@ -1,0 +1,20 @@
+{
+  "_about": "One session row per market (MAR-302 design section 6.2, D2). Weekly hours only, no holiday calendar. Weekday 0 is Monday. Times are local to the zone. Read by marketdata/sessions.py.",
+  "markets": {
+    "futures": {"zone": "America/Chicago", "week_open": [6, "17:00"], "week_close": [4, "16:00"],
+                "daily_break": ["16:00", "17:00"], "break_days": [0, 1, 2, 3],
+                "day_hours": null, "day_hours_days": []},
+    "forex": {"zone": "America/Chicago", "week_open": [6, "17:00"], "week_close": [4, "16:00"],
+              "daily_break": null, "break_days": [], "day_hours": null, "day_hours_days": []},
+    "metals": {"zone": "America/Chicago", "week_open": [6, "17:00"], "week_close": [4, "16:00"],
+               "daily_break": null, "break_days": [], "day_hours": null, "day_hours_days": []},
+    "crypto": {"zone": "UTC", "week_open": null, "week_close": null,
+               "daily_break": null, "break_days": [], "day_hours": null, "day_hours_days": []},
+    "equity": {"zone": "America/Chicago", "week_open": null, "week_close": null,
+               "daily_break": null, "break_days": [], "day_hours": ["08:30", "15:00"],
+               "day_hours_days": [0, 1, 2, 3, 4]},
+    "etf": {"zone": "America/Chicago", "week_open": null, "week_close": null,
+            "daily_break": null, "break_days": [], "day_hours": ["08:30", "15:00"],
+            "day_hours_days": [0, 1, 2, 3, 4]}
+  }
+}

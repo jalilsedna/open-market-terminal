@@ -1,0 +1,168 @@
+{
+ "note": "Test spec of each scope root. Values equal the code tables. One open-ended live contract per root.",
+ "valid_from": "2000-01-01",
+ "specs": [
+  {
+   "root": "NQ",
+   "raw_symbol": "NQZ99",
+   "tick_size": "0.25",
+   "point_value": "20",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "ES",
+   "raw_symbol": "ESZ99",
+   "tick_size": "0.25",
+   "point_value": "50",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "YM",
+   "raw_symbol": "YMZ99",
+   "tick_size": "1",
+   "point_value": "5",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "GC",
+   "raw_symbol": "GCZ99",
+   "tick_size": "0.1",
+   "point_value": "100",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "SI",
+   "raw_symbol": "SIZ99",
+   "tick_size": "0.005",
+   "point_value": "5000",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "HG",
+   "raw_symbol": "HGZ99",
+   "tick_size": "0.0005",
+   "point_value": "25000",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "6E",
+   "raw_symbol": "6EZ99",
+   "tick_size": "0.00005",
+   "point_value": "125000",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "6B",
+   "raw_symbol": "6BZ99",
+   "tick_size": "0.0001",
+   "point_value": "62500",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "CL",
+   "raw_symbol": "CLZ99",
+   "tick_size": "0.01",
+   "point_value": "1000",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "MNQ",
+   "raw_symbol": "MNQZ99",
+   "tick_size": "0.25",
+   "point_value": "2",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "MES",
+   "raw_symbol": "MESZ99",
+   "tick_size": "0.25",
+   "point_value": "5",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "MYM",
+   "raw_symbol": "MYMZ99",
+   "tick_size": "1",
+   "point_value": "0.5",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "MGC",
+   "raw_symbol": "MGCZ99",
+   "tick_size": "0.1",
+   "point_value": "10",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "SIL",
+   "raw_symbol": "SILZ99",
+   "tick_size": "0.005",
+   "point_value": "1000",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "MHG",
+   "raw_symbol": "MHGZ99",
+   "tick_size": "0.0005",
+   "point_value": "2500",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "MCL",
+   "raw_symbol": "MCLZ99",
+   "tick_size": "0.01",
+   "point_value": "100",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "M6E",
+   "raw_symbol": "M6EZ99",
+   "tick_size": "0.0001",
+   "point_value": "12500",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  },
+  {
+   "root": "M6B",
+   "raw_symbol": "M6BZ99",
+   "tick_size": "0.0001",
+   "point_value": "6250",
+   "currency": "USD",
+   "activation": "2000-01-01T00:00:00+00:00",
+   "expiration": "2099-12-31T00:00:00+00:00"
+  }
+ ]
+}

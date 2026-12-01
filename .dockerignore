@@ -1,0 +1,38 @@
+# Keep the build context small and free of secrets.
+.git
+.gitignore
+.venv
+venv
+env
+__pycache__
+**/__pycache__
+*.py[cod]
+*.egg-info
+
+# Secrets never enter the image. They come from the environment of the container.
+.env
+.env.*
+!.env.example
+
+# Local data and caches. The app makes them again at run time.
+cache/data
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# Documents are not needed at run time.
+docs
+*.md
+
+# The patterns above match the top level only. These match each depth.
+**/.env
+**/.env.*
+**/*.bak
+**/*.save
+**/*.backup
+**/*.orig
+# Keep the tracked example after the rules above.
+!.env.example
+!**/.env.example

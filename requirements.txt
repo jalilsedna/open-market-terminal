@@ -1,0 +1,27 @@
+# Core dependencies. Python 3.12.
+# Every provider is a client that this repository owns (providers/, reached through dataservices/).
+# Run the provider probe after any provider or dependency change: python -m dataservices.probe
+
+# --- Web framework and protocol ---
+# The provider clients import httpx directly.
+httpx==0.28.1
+fastapi==0.136.3
+uvicorn[standard]==0.40.0
+# Model Context Protocol SDK. It exposes the terminal as MCP tools (see mcp_server.py).
+mcp==2.3.0
+
+# --- Config and environment ---
+pydantic==2.13.5
+pydantic-settings==2.15.0
+python-dotenv==1.2.4
+
+# --- Data client ---
+# Read-only historical data. The app starts without it.
+databento>=0.40
+
+# --- Optional libraries ---
+# No module of this repository imports these packages today. The lock still pins them.
+# `app/native_preload.py` loads them when they are installed and records them as missing when they are not.
+numpy>=1.26
+statsforecast>=2.0
+statsmodels>=0.14

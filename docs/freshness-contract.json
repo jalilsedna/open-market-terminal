@@ -1,0 +1,67 @@
+{
+  "artifact": "Phase 5 freshness and actionability contract",
+  "authority": {
+    "classification":"backend",
+    "observationTime":"backend/provider",
+    "measuredAge":"backend-preferred; UI may format an explicit backend timestamp for display but must not infer tradeability",
+    "tradeability":"backend",
+    "rule":"The UI renders freshness and actionability. It never computes or upgrades them."
+  },
+  "domContract": {
+    "rootAttribute":"data-freshness",
+    "allowedValues":["live","closed","complete","stale","unknown","degraded"],
+    "stateCarriers":[
+      "FreshnessBadge in every quote, verdict, factor result, and source-backed card",
+      "SourceMetadata row with provider, observed-at timestamp, measured age, and SLA context",
+      "left-edge or header status marker on the affected panel",
+      "ActionabilityGate above any trade-oriented action",
+      "ProtectedExecutionDialog before an execution boundary",
+      "aria-live status region when freshness changes after initial render"
+    ]
+  },
+  "states": {
+    "live": {
+      "copy":"TRADEABILITY VERIFIED",
+      "token":"--mt-color-freshness-live",
+      "ageDisplay":"AGE {measured age}; include observed-at timestamp in SourceMetadata",
+      "actionability":"Only backend-verified actionable results may expose trade-oriented actions. Operator confirmation remains required."
+    },
+    "closed": {
+      "copy":"MARKET CLOSED",
+      "token":"--mt-color-freshness-closed",
+      "ageDisplay":"AGE {measured age}; include observed-at timestamp in SourceMetadata",
+      "actionability":"The market is closed and the value is its last print. It is not a fault and never live. Withhold trade actions."
+    },
+    "complete": {
+      "copy":"COMPLETED SESSION",
+      "token":"--mt-color-freshness-complete",
+      "ageDisplay":"AGE {measured age}; show the session date in SourceMetadata",
+      "actionability":"A daily series that reaches the latest completed session (MAR-189). Never live. Disable or withhold trade-oriented actions, as for closed."
+    },
+    "stale": {
+      "copy":"NOT TRADEABLE",
+      "token":"--mt-color-freshness-stale",
+      "ageDisplay":"AGE {measured age}; show the full observed-at timestamp",
+      "actionability":"Disable or withhold trade-oriented actions and display the stale-data gate."
+    },
+    "unknown": {
+      "copy":"NOT TRADEABLE",
+      "token":"--mt-color-freshness-unknown",
+      "ageDisplay":"AGE UNVERIFIABLE",
+      "actionability":"Treat as days-stale for actionability. Disable or withhold trade-oriented actions."
+    },
+    "degraded": {
+      "copy":"PARTIAL CONTEXT",
+      "token":"--mt-color-freshness-degraded",
+      "ageDisplay":"AGE {age of newest verified observation} · {available}/{required} SOURCES; name failed or missing providers",
+      "actionability":"Do not imply full confluence. Backend tradeability remains authoritative; missing critical context blocks actionability."
+    }
+  },
+  "failureRules": [
+    "A missing, malformed, or unverifiable observation timestamp resolves to unknown and NOT TRADEABLE.",
+    "A days-stale observation is refused, not visually softened.",
+    "A fresher display clock does not upgrade an older observation.",
+    "Client-side timers may update display age only from a backend-provided timestamp; they cannot change freshness class or tradeability.",
+    "Every state transition is covered by network-free tests, including live-to-closed, closed-to-stale, provider loss, partial recovery, and unknown."
+  ]
+}

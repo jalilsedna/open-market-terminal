@@ -1,0 +1,24 @@
+# Tools for lint and tests. This is the light set. The core set is in requirements.txt.
+# The runtime pins below match requirements.txt.
+
+# Lint and test runners.
+ruff==0.15.20
+pytest==9.1.1
+# Runs the tests in parallel workers: pytest -n N --dist worksteal. Pass the option on the command line.
+pytest-xdist==3.8.0
+httpx==0.28.1
+# Property tests.
+hypothesis==6.168.5
+
+# Light runtime packages that the tests import. It is a subset of requirements.txt.
+fastapi==0.136.3
+mcp==2.3.0
+pydantic==2.13.5
+pydantic-settings==2.15.0
+numpy>=1.26
+# AutoETS and AutoARIMA models.
+statsforecast>=2.0
+# Cointegration tests.
+statsmodels>=0.14
+# The official TickStream SDK. It has no dependency. Licence: MIT.
+tickstream==1.1.0

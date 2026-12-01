@@ -1,0 +1,41 @@
+[project]
+name = "open-market-terminal"
+version = "0.1.0"
+license = "Apache-2.0"
+
+# Tool settings. The application runs with uvicorn, and it has no build backend.
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["web", "node_modules"]
+
+[tool.ruff.lint]
+# Rules: pyflakes (F), pycodestyle (E, W), import order (I), bugbear (B),
+# pyupgrade (UP) and blind except (BLE). An intended broad except has `# noqa: BLE001`.
+select = ["E", "W", "F", "I", "B", "UP", "BLE"]
+ignore = [
+    "E501",            # line length, the formatter controls it
+    "UP046", "UP047",  # PEP 695 generic syntax, an optional rewrite
+]
+
+[tool.ruff.lint.isort]
+# Name the local packages, so that the import order does not depend on the folder of this file.
+known-first-party = [
+    "app", "cache", "candles", "circuit", "concurrency", "config", "dataservices", "marketdata",
+    "mcp_server", "providers", "services", "tests", "tracker",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# app/main.py adds routers and middleware after it makes the application.
+# The import order is intended.
+"app/main.py" = ["E402"]
+
+[tool.pytest.ini_options]
+# Tests import the application packages from the repository root.
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+# After this number of seconds, a running test writes the stack of each thread to stderr.
+# It fails no test and stops no test. It names a stall.
+faulthandler_timeout = 300

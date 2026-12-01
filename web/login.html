@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Market Terminal — Sign in</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <aside class="auth-hero">
+      <div class="auth-brand">
+        <span class="logo">▌</span>
+        <span>MARKET TERMINAL</span>
+      </div>
+      <h2 class="auth-tag">Multi-asset <b>research &amp; analytics</b>, one dense terminal.</h2>
+      <p class="auth-blurb">Macro, positioning, fundamentals, volatility regime and a 24h
+        news pulse — the signal engine behind your execution agent.</p>
+      <ul class="auth-feat">
+        <li>Macro · rates · dollar &amp; FX</li>
+        <li>COT positioning · term structure</li>
+        <li>Fundamentals · smart money · filings</li>
+        <li>Volatility regime · News Pulse</li>
+      </ul>
+      <span class="tag">signal-only — not a trade signal · no broker keys</span>
+    </aside>
+
+    <form class="auth-card auth-pane" method="post" action="/login">
+      <h1>Sign in</h1>
+      <p class="sub">Welcome back.</p>
+      <input type="hidden" name="next" value="__NEXT__" />
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" autofocus required />
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required />
+      <!--ERROR-->
+      <button type="submit" class="btn btn-primary">Sign in</button>
+      <p class="auth-foot">No account? <a href="/register">Register</a></p>
+    </form>
+  </div>
+</body>
+</html>
